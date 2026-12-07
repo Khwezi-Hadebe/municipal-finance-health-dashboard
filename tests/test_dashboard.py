@@ -12,6 +12,7 @@ from munifin.indicators import INDICATORS, Status, indicator
 from munifin.warehouse.build import build_warehouse
 
 APP_PATH = str(PROJECT_ROOT / "app" / "streamlit_app.py")
+EM_DASH = chr(0x2014)
 
 
 # Theme -------------------------------------------------------------------------------
@@ -70,7 +71,7 @@ def test_ui_text_has_no_em_dashes() -> None:
         PROJECT_ROOT / "src" / "munifin" / "indicators.py",
     ]
     for path in sources:
-        assert "—" not in path.read_text(), path
+        assert EM_DASH not in path.read_text(), path
 
 
 # Data shaping ---------------------------------------------------------------------------
