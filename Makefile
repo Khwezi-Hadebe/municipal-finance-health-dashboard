@@ -1,12 +1,15 @@
 # Municipal Finance Health Dashboard: common commands. Run `make help` for the list.
 
-.PHONY: help setup test lint format clean
+.PHONY: help setup ingest test lint format clean
 
 help:  ## Show this help
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "}; {printf "  %-12s %s\n", $$1, $$2}'
 
 setup:  ## Create the Python 3.12 venv and install pinned dependencies
 	uv sync
+
+ingest:  ## Download the six Municipal Money extracts into data/raw (about a minute)
+	uv run python -m munifin.cli ingest
 
 test:  ## Run the unit tests (offline)
 	uv run pytest
