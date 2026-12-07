@@ -1,0 +1,19 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# Local settings (copy .env.example to .env)
+.env
+
+# Downloaded data and the DuckDB database: rebuilt with `make ingest build`
+data/*
+!data/.gitkeep
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/
