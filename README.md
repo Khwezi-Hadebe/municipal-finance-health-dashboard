@@ -8,7 +8,7 @@ I'm building a small, reproducible pipeline and dashboard that compares South Af
 
 All data comes from National Treasury's [Municipal Money API](https://municipaldata.treasury.gov.za/), which is public and needs no account.
 
-> Status: ingestion, the DuckDB models and the metrics snapshot work. The dashboard and the findings brief arrive in later commits.
+> Status: ingestion, the DuckDB models, the metrics snapshot and the dashboard work. The findings brief arrives in the next commit.
 
 ## Why this matters
 
@@ -56,6 +56,18 @@ Every indicator also has a plausible range. Some audited figures in the API are 
 
 `make report` writes [reports/metrics_snapshot.md](reports/metrics_snapshot.md) with every value for every metro and year.
 
+## Dashboard
+
+`make app` starts the Streamlit dashboard on http://localhost:8501.
+
+- Pick a metro to focus on and a financial year. The year defaults to the latest one with enough audited data for every indicator (FY2024 at the moment, because FY2025 irregular expenditure is not published yet).
+- Six cards show the focus metro's indicators with the norm, the change on last year and a status badge (within norm, outside norm, not reported, implausible value). Status is always written out, never shown by colour alone.
+- Tabs for spending, irregular expenditure and revenue collection compare all eight metros: a ranked bar chart for the chosen year (closest to the norm at the top) and a line chart across years. The focus metro is drawn in the accent colour and the others in one muted tint, with the norm as a soft band.
+- A data-quality tab lists every implausible value, and a method tab explains each indicator.
+- If the database has not been built yet, the page shows the commands to run instead of an error.
+
+The design uses an ice blue, ocean and aqua green palette with Space Grotesk and Inter. All colours live in `src/munifin/dashboard/theme.py`.
+
 ## Planned architecture
 
 ```mermaid
@@ -82,11 +94,11 @@ make setup   # creates .venv with pinned dependencies (needs uv)
 make ingest  # downloads the six extracts into data/raw (about a minute)
 make build   # builds data/munifin.duckdb
 make report  # writes reports/metrics_snapshot.md
+make app     # opens the dashboard on http://localhost:8501
 make test    # runs the unit tests (offline, the API is mocked)
 make lint    # ruff lint and format checks
 ```
 
 ## Next steps
 
-- Build the Streamlit dashboard
 - Write the findings brief

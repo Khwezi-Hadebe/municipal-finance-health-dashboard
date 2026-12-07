@@ -74,3 +74,11 @@ def test_plausible_only_blanks_reporting_errors_and_keeps_the_rest() -> None:
     assert pd.isna(result["collection_rate"].iloc[1])
     assert pd.isna(result["collection_rate"].iloc[2])
     assert source["collection_rate"].iloc[1] == 0.002  # the input is not changed
+
+
+def test_distance_from_norm() -> None:
+    opex = indicator("opex_budget_execution")
+    assert opex.distance_from_norm(0.97) == 0
+    assert opex.distance_from_norm(0.92) == pytest.approx(0.03)
+    assert opex.distance_from_norm(1.06) == pytest.approx(0.06)
+    assert indicator("collection_rate").distance_from_norm(1.1) == 0

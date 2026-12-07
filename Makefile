@@ -1,6 +1,6 @@
 # Municipal Finance Health Dashboard: common commands. Run `make help` for the list.
 
-.PHONY: help setup ingest build report test lint format clean
+.PHONY: help setup ingest build report app test lint format clean
 
 help:  ## Show this help
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "}; {printf "  %-12s %s\n", $$1, $$2}'
@@ -17,7 +17,10 @@ build:  ## Build the DuckDB database (raw tables, staging views, marts) from dat
 report:  ## Regenerate reports/metrics_snapshot.md from the marts
 	uv run python -m munifin.cli report
 
-test:  ## Run the unit tests (offline)
+app:  ## Run the Streamlit dashboard on http://localhost:8501
+	uv run streamlit run app/streamlit_app.py
+
+test:  ## Run the unit tests and the dashboard smoke tests (offline)
 	uv run pytest
 
 lint:  ## Check lint rules and formatting

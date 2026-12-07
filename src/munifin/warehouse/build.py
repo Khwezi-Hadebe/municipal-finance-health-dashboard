@@ -37,6 +37,7 @@ def load_dimensions(con: duckdb.DuckDBPyConnection, years: list[int]) -> None:
         {
             "metro_code": [m.code for m in METROS],
             "metro_name": [m.name for m in METROS],
+            "short_name": [m.short_name for m in METROS],
             "province": [m.province for m in METROS],
         }
     )

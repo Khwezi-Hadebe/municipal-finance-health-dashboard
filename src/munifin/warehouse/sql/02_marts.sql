@@ -55,6 +55,7 @@ capex as (
 select
     m.metro_code,
     m.metro_name,
+    m.short_name,
     m.province,
     y.financial_year,
 

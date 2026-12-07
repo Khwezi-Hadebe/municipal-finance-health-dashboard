@@ -55,6 +55,14 @@ class Indicator:
         above = self.norm_high is not None and value > self.norm_high
         return Status.OUTSIDE if below or above else Status.MEETS
 
+    def distance_from_norm(self, value: float) -> float:
+        """How far a value sits outside the norm (0 when inside). Used to rank metros."""
+        if self.norm_low is not None and value < self.norm_low:
+            return self.norm_low - value
+        if self.norm_high is not None and value > self.norm_high:
+            return value - self.norm_high
+        return 0.0
+
     def format(self, value: float | None) -> str:
         if not _has_value(value):
             return "n/a"

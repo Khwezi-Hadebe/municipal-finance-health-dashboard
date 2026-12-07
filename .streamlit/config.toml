@@ -1,0 +1,18 @@
+# Streamlit reads its base theme from here. The hex values mirror
+# src/munifin/dashboard/theme.py (tests/test_dashboard.py checks they match).
+[theme]
+base = "light"
+primaryColor = "#1FCB9C"
+backgroundColor = "#E8F4FA"
+secondaryBackgroundColor = "#D3E9F4"
+textColor = "#0B2A42"
+font = "sans serif"
+
+[server]
+headless = true
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "viewer"
