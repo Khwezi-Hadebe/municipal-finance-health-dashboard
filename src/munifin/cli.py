@@ -5,10 +5,13 @@ from __future__ import annotations
 import argparse
 import logging
 
-from munifin.config import Settings, load_settings
+from munifin.config import PROJECT_ROOT, Settings, load_settings
 from munifin.ingest.client import MunicipalMoneyClient
 from munifin.ingest.extract import extract_all
 from munifin.metros import METRO_CODES
+from munifin.report import write_snapshot
+from munifin.repository import load_metro_year
+from munifin.warehouse.build import build_warehouse
 
 
 def ingest(settings: Settings) -> None:
@@ -17,8 +20,23 @@ def ingest(settings: Settings) -> None:
         extract_all(client, list(METRO_CODES), settings.years, settings.raw_dir)
 
 
+def build(settings: Settings) -> None:
+    """Rebuild the DuckDB database (raw tables, staging views, marts) from data/raw."""
+    build_warehouse(settings.db_path, settings.raw_dir, settings.years)
+
+
+def report(settings: Settings) -> None:
+    """Write reports/metrics_snapshot.md from the marts."""
+    path = write_snapshot(
+        load_metro_year(settings.db_path), PROJECT_ROOT / "reports" / "metrics_snapshot.md"
+    )
+    logging.getLogger(__name__).info("Wrote %s", path)
+
+
 COMMANDS = {
     "ingest": ingest,
+    "build": build,
+    "report": report,
 }
 
 
